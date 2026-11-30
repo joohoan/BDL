@@ -3,416 +3,350 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>브리더스링크 (BREEDER'S LINK) - 젖소 수정란·공란우 안심 직거래</title>
+  <title>브리더스링크 (Breeder's Link) - 젖소 수정란·공란우 안심 직거래</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
-    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .sold-stamp {
+      transform: rotate(-12deg);
+      border: 4px solid #dc2626;
+      color: #dc2626;
+      background-color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
   <!-- 상단 헤더 -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
-      <!-- 커스텀 SVG 로고 + 브랜드명 -->
-      <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center p-1 shrink-0 group-hover:border-emerald-500 transition">
-          <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 14C14 11 11 13 12 17C13 20 16 21 19 20" fill="#0F294A"/>
-            <path d="M46 14C50 11 53 13 52 17C51 20 48 21 45 20" fill="#0F294A"/>
-            <path d="M22 12C20 8 22 5 25 7" stroke="#0F294A" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M42 12C44 8 42 5 39 7" stroke="#0F294A" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M20 15C20 11 44 11 44 15L46 26C46 31 40 35 32 35C24 35 18 31 18 26L20 15Z" fill="#0F294A"/>
-            <path d="M32 13C29 13 28 18 30 22C31 24 33 24 34 22C36 18 35 13 32 13Z" fill="#FFFFFF"/>
-            <rect x="24" y="27" width="16" height="7" rx="3.5" fill="#10B981"/>
-            <circle cx="28.5" cy="30.5" r="1.2" fill="#0F294A"/>
-            <circle cx="35.5" cy="30.5" r="1.2" fill="#0F294A"/>
-            <path d="M23 36C23 42 41 44 41 50C41 55 23 57 23 61" stroke="#0F294A" stroke-width="3" stroke-linecap="round"/>
-            <path d="M41 36C41 42 23 44 23 50C23 55 41 57 41 61" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-            <line x1="26" y1="40" x2="38" y2="40" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
-            <line x1="25" y1="50" x2="39" y2="50" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
-            <line x1="26" y1="58" x2="38" y2="58" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center font-black text-slate-900 text-lg shadow-inner">
+          BL
         </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-[#0F294A]">브리더스링크</span>
-            <span id="syncModeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">샘플 미리보기 모드</span>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">브리더스링크</h1>
+            <span class="text-[11px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              BREEDER'S LINK
+            </span>
           </div>
-          <p class="text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-400 truncate">BREEDER'S LINK · EMBRYO &amp; DONOR DIRECT NETWORK</p>
+          <p class="text-xs text-slate-400">젖소 수정란 · 공란우 안심 직거래 정보 플랫폼</p>
         </div>
-      </a>
+      </div>
 
-      <!-- 우측 액션 버튼 -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button onclick="fetchListings(true)" title="새로고침" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs sm:text-sm font-semibold transition">
-          ↻
+      <div class="flex items-center gap-2">
+        <button onclick="loadListings(true)" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">
+          새로고침
         </button>
-        <button onclick="openSmsHistoryModal()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-1.5 transition">
-          <span class="hidden sm:inline">보낸 문자</span>
-          <span class="sm:hidden">문자</span>
-          <span id="smsCountBadge" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-600 text-white">0</span>
-        </button>
-        <button onclick="openRegisterModal()" class="px-3.5 py-2 rounded-xl bg-[#0F294A] hover:bg-[#173b69] text-white text-xs sm:text-sm font-bold transition">
-          + 매물 / 공란우 올리기
+        <button onclick="openCreateModal()" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow transition flex items-center gap-1.5">
+          <span>+ 매물 / 공란우 등록</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 메인 콘텐츠 -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <!-- 카테고리 탭 -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-      <div class="inline-flex p-1 rounded-xl bg-slate-200/80 self-start">
-        <button id="tab-embryo" onclick="switchTab('embryo')" class="px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-[#0F294A] shadow-xs">
-          수정란 직거래
-        </button>
-        <button id="tab-donor" onclick="switchTab('donor')" class="px-4 py-2 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900">
-          공란우 채란문의
-        </button>
-      </div>
-      <div class="text-xs text-slate-500">
-        총 <strong id="totalCountText" class="text-[#0F294A]">0</strong>건의 등록 매물
-      </div>
-    </div>
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
 
-    <!-- 검색 및 필터 바 -->
-    <section class="bg-white p-4 rounded-2xl border border-slate-200 mb-6">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
-        <div class="md:col-span-6 relative">
-          <input id="searchInput" type="text" oninput="renderListings()" placeholder="공란우 개체번호, 정액코드 번호, 지역, 종모우명, 생산업체 검색..." class="w-full pl-3.5 pr-9 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
-          <span class="absolute right-3 top-2.5 text-slate-400 text-sm">🔍</span>
+    <!-- 탭 & 필터 영역 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+        <!-- 2가지 핵심 탭 -->
+        <div class="inline-flex bg-slate-100 p-1 rounded-xl w-full md:w-auto">
+          <button id="tab-embryo" onclick="switchTab('embryo')" class="flex-1 md:flex-none px-5 py-2.5 rounded-lg text-sm font-bold transition bg-slate-900 text-white shadow-sm">
+            수정란 직거래
+          </button>
+          <button id="tab-donor" onclick="switchTab('donor')" class="flex-1 md:flex-none px-5 py-2.5 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900">
+            공란우 채란문의
+          </button>
         </div>
-        <div class="md:col-span-3">
-          <select id="methodFilter" onchange="renderListings()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-emerald-500">
-            <option value="all">채란방식: 전체</option>
-            <option value="체내수정란">체내수정란</option>
-            <option value="체외수정란">체외수정란</option>
+
+        <!-- 검색 및 필터 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="filter-status" onchange="renderListings()" class="px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium bg-white text-slate-700 focus:outline-none focus:border-emerald-500">
+            <option value="all">전체 상태</option>
+            <option value="active">판매중 / 문의가능만</option>
           </select>
-        </div>
-        <div class="md:col-span-3">
-          <select id="statusFilter" onchange="renderListings()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-emerald-500">
-            <option value="all">전체 매물</option>
-            <option value="active">판매중만 보기</option>
+          <select id="filter-region" onchange="renderListings()" class="px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium bg-white text-slate-700 focus:outline-none focus:border-emerald-500">
+            <option value="">전체 지역</option>
+            <option value="경기">경기</option>
+            <option value="강원">강원</option>
+            <option value="충북">충북</option>
+            <option value="충남">충남</option>
+            <option value="전북">전북</option>
+            <option value="전남">전남</option>
+            <option value="경북">경북</option>
+            <option value="경남">경남</option>
+            <option value="제주">제주</option>
           </select>
+          <input id="search-input" oninput="renderListings()" type="text" placeholder="목장명, 정액명, 혈통 검색..." class="px-3 py-2 rounded-lg border border-slate-200 text-xs w-44 sm:w-56 focus:outline-none focus:border-emerald-500" />
         </div>
       </div>
-    </section>
 
-    <!-- 로딩 스피너 -->
-    <div id="loadingSpinner" class="hidden py-16 text-center space-y-3">
-      <div class="w-9 h-9 border-4 border-slate-200 border-t-emerald-600 rounded-full animate-spin mx-auto"></div>
-      <p class="text-xs sm:text-sm font-semibold text-slate-500">구글 시트에서 최신 매물 정보를 불러오는 중입니다...</p>
+      <!-- 상태 표시줄 -->
+      <div class="pt-3 flex items-center justify-between text-xs text-slate-500">
+        <span id="list-summary">불러오는 중...</span>
+        <span id="sync-badge" class="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          구글 시트 실시간 연동중
+        </span>
+      </div>
     </div>
 
     <!-- 매물 카드 그리드 -->
-    <section id="listingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
-
-    <!-- 검색 결과 없음 안내 -->
-    <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
-      <p class="text-slate-500 text-sm font-medium mb-3">조건에 일치하는 매물이 없습니다.</p>
-      <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">전체 목록 보기</button>
+    <div id="listing-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- 자바스크립트로 카드 렌더링 -->
     </div>
+
+    <!-- 데이터 없을 때 안내 -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+      <p class="text-slate-500 font-medium mb-2">조건에 맞는 등록 내역이 없습니다.</p>
+      <p class="text-xs text-slate-400">우측 상단 [+ 매물 / 공란우 등록] 버튼으로 첫 매물을 올려보세요.</p>
+    </div>
+
   </main>
 
-  <!-- 푸터 -->
-  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <div class="font-semibold text-slate-500">브리더스링크 (BREEDER'S LINK) · 무료 직거래 정보 중개</div>
-      <div>실제 매매·운송·이식 계약은 거래 당사자 간 직거래로 진행됩니다.</div>
+  <!-- 하단 푸터 -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-400 space-y-1">
+      <p class="font-semibold text-slate-600">브리더스링크 (Breeder's Link)</p>
+      <p>본 플랫폼은 낙농가 간 수정란 및 공란우 정보 교류를 위한 무료 중개 공간이며, 직접 매매·보관·결제에 개입하지 않습니다.</p>
     </div>
   </footer>
 
-  <!-- 상세 보기 + 안심 문자 + 판매완료 전환 모달 -->
-  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
-      <div class="px-5 py-4 bg-[#0F294A] text-white flex items-center justify-between">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="modalCategoryBadge" class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500 text-white shrink-0">수정란 직거래</span>
-          <h2 id="modalTitle" class="text-base sm:text-lg font-extrabold truncate">상세 정보</h2>
+  <!-- 상세 보기 & 안심 문자 문의 모달 -->
+  <div id="detail-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="modal-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500 text-slate-950"></span>
+            <span id="modal-region" class="text-xs text-slate-300"></span>
+          </div>
+          <h2 id="modal-title" class="text-lg font-extrabold leading-snug"></h2>
+          <p id="modal-producer" class="text-[11px] text-slate-400 mt-0.5"></p>
         </div>
-        <button onclick="closeDetailModal()" class="text-slate-300 hover:text-white text-xl leading-none px-1">&times;</button>
+        <button onclick="closeDetailModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
       </div>
 
-      <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-h-[82vh] overflow-y-auto">
-        <!-- 좌측: 상세 스펙 & 상태 관리 -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <div id="modalBadges" class="flex flex-wrap gap-1.5 mb-2"></div>
-              <h3 id="modalMainHeading" class="text-xl font-extrabold text-slate-900"></h3>
-              <p class="text-xs text-slate-500 mt-1">
-                공란우 개체번호: <strong id="modalDonorId" class="text-slate-700 font-mono"></strong> · 산차: <strong id="modalParity" class="text-slate-700"></strong>
-              </p>
-            </div>
-            <span id="modalProducerSmall" class="text-[11px] text-slate-400 shrink-0 mt-1"></span>
+      <div class="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
+        <!-- 판매완료 안내 배너 -->
+        <div id="modal-sold-banner" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-xs font-bold text-center">
+          이 매물은 판매완료(거래종료) 처리되었습니다.
+        </div>
+
+        <!-- 주요 스펙 표 -->
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <span class="text-slate-400 block mb-0.5">생산방식 / 산차</span>
+            <span id="modal-method-parity" class="font-bold text-slate-800"></span>
           </div>
-
-          <!-- 교배 종모우명 & 정액코드 분리 표시 -->
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="text-[11px] text-slate-400 font-medium">교배 종모우명</div>
-              <div id="modalSireName" class="text-sm sm:text-base font-bold text-slate-800 mt-0.5"></div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="text-[11px] text-slate-400 font-medium">정액코드</div>
-              <div id="modalSireCode" class="text-sm sm:text-base font-mono font-bold text-slate-800 mt-0.5"></div>
-            </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <span class="text-slate-400 block mb-0.5">희망단가 / 수량</span>
+            <span id="modal-price-qty" class="font-bold text-emerald-700"></span>
           </div>
-
-          <!-- 305일 유량 & 체형점수 -->
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="text-xs text-slate-500 font-medium">305일 유량</div>
-              <div id="modalMilk305" class="text-lg font-extrabold text-[#0F294A] mt-0.5"></div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="text-xs text-slate-500 font-medium">체형점수</div>
-              <div id="modalTypeScore" class="text-lg font-extrabold text-emerald-700 mt-0.5"></div>
-            </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <span class="text-slate-400 block mb-0.5">305일 유량</span>
+            <span id="modal-milk" class="font-bold text-slate-800"></span>
           </div>
-
-          <!-- 수상이력 및 혈통특징 -->
-          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
-            <div class="text-xs font-bold text-amber-800 mb-0.5">🏆 수상이력 및 혈통특징</div>
-            <div id="modalAward" class="text-sm font-semibold text-slate-800"></div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <span class="text-slate-400 block mb-0.5">체형점수</span>
+            <span id="modal-type" class="font-bold text-slate-800"></span>
           </div>
-
-          <!-- 거래 정보 요약 -->
-          <div class="grid grid-cols-3 gap-2.5 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-            <div>
-              <span class="text-slate-400 block">지역</span>
-              <strong id="modalRegion" class="text-slate-800 text-sm"></strong>
-            </div>
-            <div>
-              <span class="text-slate-400 block">수량 / 일정</span>
-              <strong id="modalQty" class="text-slate-800 text-sm"></strong>
-            </div>
-            <div>
-              <span class="text-slate-400 block">희망 단가</span>
-              <strong id="modalPrice" class="text-emerald-700 text-sm"></strong>
-            </div>
-          </div>
-
-          <div id="modalNotesBox" class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 leading-relaxed"></div>
-
-          <!-- 등록자 상태 관리 (판매완료 전환) -->
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-bold text-slate-700">등록자 상태 관리 (판매완료 전환)</div>
-                <div class="text-[11px] text-slate-400">등록 시 설정한 4자리 비밀번호 입력 (샘플: 1234)</div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <input id="statusPasswordInput" type="password" maxlength="4" placeholder="비밀번호 4자리" class="w-28 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-rose-500" />
-                <button id="toggleStatusBtn" onclick="toggleItemStatus()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shrink-0">
-                  판매완료 처리
-                </button>
-              </div>
-            </div>
+          <div class="col-span-2 bg-amber-50/70 p-3 rounded-xl border border-amber-200/70">
+            <span class="text-amber-700 font-semibold block mb-0.5">수상이력 및 혈통특징</span>
+            <span id="modal-award" class="font-bold text-slate-800"></span>
           </div>
         </div>
 
-        <!-- 우측: 번호 비공개 안심 문자 폼 -->
-        <div class="lg:col-span-5 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold mb-2">
-              <span>🔒 판매 농가 번호 비공개 · 안심 문자 연결</span>
-            </div>
-            <h4 class="text-base font-extrabold text-slate-900 mb-1">판매 농가에 안심 문자 보내기</h4>
-            <p class="text-xs text-slate-500 mb-4">판매자 휴대폰 번호는 노출되지 않으며, 남기신 연락처로 판매자가 직접 회신합니다.</p>
+        <!-- 상세 설명 -->
+        <div>
+          <h3 class="text-xs font-bold text-slate-500 mb-1.5">상세 메모</h3>
+          <p id="modal-notes" class="text-xs text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-100 whitespace-pre-line leading-relaxed"></p>
+        </div>
 
-            <form id="smsForm" onsubmit="sendSafeSms(event)" class="space-y-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">보내는 분 (성함 / 목장명) *</label>
-                <input id="smsSenderName" type="text" required placeholder="예: 김낙농 / 푸른목장" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-emerald-500" />
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">지역 *</label>
-                  <input id="smsBuyerRegion" type="text" required placeholder="예: 경기 안성" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-emerald-500" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">회신받을 연락처 *</label>
-                  <input id="smsReplyPhone" type="tel" required placeholder="예: 010-1234-5678" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-emerald-500" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">희망 수량 / 정액 요청</label>
-                <input id="smsRequestDetail" type="text" placeholder="예: 2스트로우 희망 / 정액코드 협의" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-emerald-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">문의 내용 *</label>
-                <textarea id="smsMessage" rows="3" required placeholder="수정란 상태, 이식 일정, 거래 방법 등 궁금한 내용을 적어주세요." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-emerald-500"></textarea>
-              </div>
-              <button id="smsSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
-                안심 문자 보내기
-              </button>
-            </form>
+        <!-- 안심 문자 문의 폼 -->
+        <div id="inquiry-section" class="border-t border-slate-200 pt-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-extrabold text-slate-900">안심 문의 접수</h3>
+            <span class="text-[11px] text-slate-400">판매자 번호 비공개 보호</span>
           </div>
+          <form onsubmit="submitInquiry(event)" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="inq-name" required type="text" placeholder="문의자 성함 / 목장명" class="px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-emerald-500" />
+              <input id="inq-region" required type="text" placeholder="지역 (예: 경기 안성)" class="px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="inq-phone" required type="tel" placeholder="회신받을 연락처 (010-...)" class="px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-emerald-500" />
+              <input id="inq-qty" required type="text" placeholder="희망 수량 (예: 3개)" class="px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-emerald-500" />
+            </div>
+            <textarea id="inq-msg" rows="2" placeholder="이식 희망 시기나 궁금한 점을 적어주세요." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-emerald-500"></textarea>
+            <button id="inq-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition">
+              판매자에게 안심 문의 보내기
+            </button>
+          </form>
+        </div>
 
-          <div id="smsReceiptBox" class="hidden mt-4 p-3.5 rounded-xl bg-white border border-emerald-200 text-xs space-y-1">
-            <div class="font-bold text-emerald-700">✓ 판매 농가에 안심 문자가 접수되었습니다</div>
-            <div id="smsReceiptText" class="text-slate-600 leading-relaxed"></div>
+        <!-- 등록자 전용 판매완료 전환 영역 -->
+        <div class="border-t border-slate-200 pt-4 flex flex-wrap items-center justify-between gap-2 bg-slate-50 -mx-5 -mb-5 px-5 py-3.5">
+          <span class="text-[11px] text-slate-500 font-medium">등록자 관리 (4자리 비밀번호)</span>
+          <div class="flex items-center gap-1.5">
+            <input id="manage-pin" type="password" maxlength="4" placeholder="비밀번호 4자리" class="w-28 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white text-center" />
+            <button id="toggle-sold-btn" onclick="toggleSoldStatus()" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+              판매완료 처리
+            </button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 매물 / 공란우 올리기 모달 (모든 입력창 초기값 완전 공백) -->
-  <div id="registerModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
-      <div class="px-5 py-4 bg-[#0F294A] text-white flex items-center justify-between">
-        <h2 class="text-base sm:text-lg font-extrabold">+ 매물 / 공란우 무료 등록</h2>
-        <button onclick="closeRegisterModal()" class="text-slate-300 hover:text-white text-xl leading-none px-1">&times;</button>
+  <!-- 신규 매물 / 공란우 등록 모달 -->
+  <div id="create-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <h2 class="text-base font-extrabold">새 매물 / 공란우 등록</h2>
+        <button onclick="closeCreateModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
       </div>
 
-      <form id="registerForm" onsubmit="handleRegister(event)" class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto text-sm">
-        <div class="grid grid-cols-2 gap-2">
-          <label class="cursor-pointer">
-            <input type="radio" name="regCategory" value="embryo" checked onchange="toggleRegCategoryFields()" class="peer sr-only" />
-            <div class="p-2.5 text-center rounded-xl border border-slate-200 peer-checked:border-[#0F294A] peer-checked:bg-[#0F294A] peer-checked:text-white font-bold text-xs sm:text-sm transition">
-              수정란 직거래
-            </div>
-          </label>
-          <label class="cursor-pointer">
-            <input type="radio" name="regCategory" value="donor" onchange="toggleRegCategoryFields()" class="peer sr-only" />
-            <div class="p-2.5 text-center rounded-xl border border-slate-200 peer-checked:border-[#0F294A] peer-checked:bg-[#0F294A] peer-checked:text-white font-bold text-xs sm:text-sm transition">
-              공란우 채란문의
-            </div>
-          </label>
+      <form onsubmit="submitListing(event)" class="p-5 space-y-3.5 max-h-[82vh] overflow-y-auto text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">등록 구분 *</label>
+          <select id="reg-category" onchange="updateTitlePreview()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-semibold">
+            <option value="embryo">수정란 직거래 (보유 동결수정란)</option>
+            <option value="donor">공란우 채란문의 (사전 맞춤 채란 예약)</option>
+          </select>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">목장명 *</label>
-            <input id="regFarm" type="text" required placeholder="예: 하늘나라목장" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+            <label class="block font-bold text-slate-700 mb-1">목장명 *</label>
+            <input id="reg-farm" oninput="updateTitlePreview()" required type="text" placeholder="예: 하늘나라목장" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">공란우 개체번호 (12자리 숫자) *</label>
-            <input id="regDonorId" type="text" required pattern="\d{12}" maxlength="12" placeholder="예: 002148930124" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono focus:outline-none focus:border-emerald-500" />
+            <label class="block font-bold text-slate-700 mb-1">개체식별번호 (12자리) *</label>
+            <input id="reg-donorId" oninput="updateTitlePreview()" required type="text" placeholder="예: 002148930124" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label id="regSireLabel" class="block text-xs font-bold text-slate-700 mb-1">교배 종모우명 *</label>
-            <input id="regSire" type="text" required placeholder="예: 캡틴" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+            <label class="block font-bold text-slate-700 mb-1">교배(희망) 정액명 *</label>
+            <input id="reg-sireName" oninput="updateTitlePreview()" required type="text" placeholder="예: 캡틴" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
           </div>
           <div>
-            <label id="regCodeLabel" class="block text-xs font-bold text-slate-700 mb-1">정액코드 *</label>
-            <input id="regSemenCode" type="text" required placeholder="예: 029HO19655" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono focus:outline-none focus:border-emerald-500" />
+            <label class="block font-bold text-slate-700 mb-1">정액코드 *</label>
+            <input id="reg-sireCode" oninput="updateTitlePreview()" required type="text" placeholder="예: 029HO19655" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <!-- 자동 생성 제목 미리보기 -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          <span class="text-[11px] text-emerald-700 font-semibold block">자동 생성되는 매물 제목 미리보기</span>
+          <span id="title-preview" class="text-sm font-extrabold text-slate-900 mt-0.5 block">목장명과 개체번호를 입력하세요</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">채란방식 *</label>
-            <select id="regMethod" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-emerald-500">
-              <option value="체내수정란">체내수정란</option>
-              <option value="체외수정란">체외수정란</option>
+            <label class="block font-bold text-slate-700 mb-1">생산방식 *</label>
+            <select id="reg-method" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white">
+              <option value="체내수정란(IVD)">체내수정란(IVD)</option>
+              <option value="체외수정란(OPU-IVF)">체외수정란(OPU-IVF)</option>
+              <option value="성감별 체내">성감별 체내</option>
+              <option value="성감별 OPU">성감별 OPU</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">산차 *</label>
-            <input id="regParity" type="text" required placeholder="예: 3산" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+            <label class="block font-bold text-slate-700 mb-1">공란우 산차</label>
+            <input id="reg-parity" type="text" placeholder="예: 2산" class="w-full px-2.5 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">지역 *</label>
+            <select id="reg-region" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white">
+              <option value="경기">경기</option>
+              <option value="강원">강원</option>
+              <option value="충북">충북</option>
+              <option value="충남">충남</option>
+              <option value="전북">전북</option>
+              <option value="전남">전남</option>
+              <option value="경북">경북</option>
+              <option value="경남">경남</option>
+              <option value="제주">제주</option>
+            </select>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">305일 유량 *</label>
-            <input id="regMilk305" type="text" required placeholder="예: 13,850kg" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+            <label class="block font-bold text-slate-700 mb-1">305일 유량 (kg) *</label>
+            <input id="reg-milk" required type="text" placeholder="예: 13,850kg" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">체형점수 *</label>
-            <input id="regTypeScore" type="text" required placeholder="예: 88점" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">수상이력 및 혈통특징</label>
-          <input id="regAward" type="text" placeholder="예: 2026 한국홀스타인품평회 그랜드챔피언 (없으면 비워두세요)" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">생산업체명 *</label>
-            <input id="regProducer" type="text" required placeholder="예: 그린수정란센터" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">지역 *</label>
-            <input id="regRegion" type="text" required placeholder="예: 경기 포천" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">단가 (만원) *</label>
-            <input id="regPrice" type="text" required placeholder="예: 45만원" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
-          </div>
-          <div>
-            <label id="regQtyLabel" class="block text-xs font-bold text-slate-700 mb-1">수량 (스트로우) *</label>
-            <input id="regQty" type="text" required placeholder="예: 4스트로우" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
-          <div>
-            <label class="block text-xs font-bold text-emerald-700 mb-1">안심문자 수신 연락처 (비공개) *</label>
-            <input id="regPhone" type="tel" required placeholder="예: 010-0000-0000" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/40 focus:outline-none focus:border-emerald-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-rose-700 mb-1">판매완료 처리 비밀번호 (숫자 4자리) *</label>
-            <input id="regPassword" type="password" required pattern="\d{4}" maxlength="4" placeholder="예: 1234" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:border-rose-500" />
+            <label class="block font-bold text-slate-700 mb-1">체형점수 *</label>
+            <input id="reg-type" required type="text" placeholder="예: 88점 (EX-90)" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">추가 메모</label>
-          <textarea id="regNotes" rows="2" placeholder="보관 장소, 이식 지원 여부, 채란 협의 조건 등을 자유롭게 적어주세요." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"></textarea>
+          <label class="block font-bold text-slate-700 mb-1">수상이력 및 혈통특징 *</label>
+          <input id="reg-award" required type="text" placeholder="예: 2026 홀스타인 품평회 그랜드챔피언 / A2A2" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
         </div>
 
-        <!-- 법적 책임 동의 체크박스 -->
-        <label class="flex items-start gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs text-slate-600">
-          <input id="regLegalAgree" type="checkbox" required class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
-          <span>본 매물은 축산법상 적법한 절차에 따라 채란·보관된 수정란(또는 공란우)이며, 허위 정보 및 불법 채란물 등록에 대한 법적 책임은 등록자 본인에게 있음에 동의합니다. *</span>
-        </label>
-
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeRegisterModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-50">취소</button>
-          <button id="regSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F294A] hover:bg-[#173b69] text-white text-xs sm:text-sm font-bold">등록 완료</button>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">개당 희망단가 *</label>
+            <input id="reg-price" required type="text" placeholder="예: 45만원" class="w-full px-2.5 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">보유/가능 수량 *</label>
+            <input id="reg-qty" required type="text" placeholder="예: 6개" class="w-full px-2.5 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">생산업체명</label>
+            <input id="reg-producer" type="text" placeholder="예: ○○수정란센터" class="w-full px-2.5 py-2 rounded-lg border border-slate-300" />
+          </div>
         </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">상세 메모 (보관위치, 등급 등)</label>
+          <textarea id="reg-notes" rows="2" placeholder="예: 1등급 배반포 동결, 질소탱크 보관중" class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">등록자 연락처 (비공개) *</label>
+            <input id="reg-phone" required type="tel" placeholder="010-0000-0000" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">판매완료 관리 비밀번호 (4자리) *</label>
+            <input id="reg-pin" required type="password" maxlength="4" pattern="\d{4}" placeholder="숫자 4자리" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+          </div>
+        </div>
+
+        <button id="reg-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow transition">
+          구글 시트에 매물 등록하기
+        </button>
       </form>
     </div>
   </div>
 
-  <!-- 보낸 문자 내역 모달 -->
-  <div id="smsHistoryModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-5 py-4 bg-[#0F294A] text-white flex items-center justify-between">
-        <h2 class="text-base font-extrabold">보낸 안심 문자 내역</h2>
-        <button onclick="closeSmsHistoryModal()" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-      <div id="smsHistoryList" class="p-5 max-h-[65vh] overflow-y-auto space-y-3 text-sm"></div>
-    </div>
-  </div>
-
-  <!-- 토스트 알림 -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg"></div>
-
   <script>
-    // =========================================================================
-    // [구글 스프레드시트 실시간 연동 설정]
-    // 아래 따옴표 안에 Google Apps Script 배포 후 발급받은 '웹 앱 URL'을 붙여넣으세요.
-    // 비워두면 샘플 미리보기 모드로 자동 작동합니다.
-    // =========================================================================
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDROomMdGoY06A3pSZdxmRa6v5MAEeCSfDyXLcxWL36Mc3VTMUKIn6mXlm9DCKaAGs/exec"; // 여기에 Google Apps Script 웹 앱 URL을 붙여넣으세요
+    // 전달받으신 구글 Apps Script 웹 앱 주소
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDROomMdGoY06A3pSZdxmRa6v5MAEeCSfDyXLcxWL36Mc3VTMUKIn6mXlm9DCKaAGs/exec";
 
-    const SAMPLE_LISTINGS = [
+    let currentTab = 'embryo';
+    let allListings = [];
+    let selectedListing = null;
+
+    // 초기 샘플 데이터 (구글 시트가 비어있을 때 참고용으로 표시)
+    const SAMPLE_DATA = [
       {
         id: 'sample-1',
         category: 'embryo',
@@ -420,179 +354,84 @@
         donorId: '002148930124',
         sireName: '캡틴',
         sireCode: '029HO19655',
-        method: '체내수정란',
-        parity: '3산',
+        method: '체내수정란(IVD)',
+        parity: '2산',
         milk305: '13,850kg',
         typeScore: '88점',
-        award: '2026 한국홀스타인품평회 그랜드챔피언',
-        producer: '그린수정란센터',
-        region: '경기 포천',
-        price: '45만원',
-        qty: '4스트로우',
+        award: '2026 홀스타인 품평회 그랜드챔피언 · A2A2',
+        producer: '한국수정란이식센터',
+        region: '경기',
+        price: '50만원',
+        qty: '5개',
         status: 'active',
-        pin: '1234',
-        notes: '3산차 최고 비유기록 보유 개체입니다. 경기 북부 지역 직거래 및 질소탱크 인계 협의 가능합니다.'
+        notes: '1등급 배반포 동결 완료. 샘플 데이터입니다. (비밀번호: 1234)'
       },
       {
         id: 'sample-2',
-        category: 'embryo',
-        farmName: '푸른초원목장',
-        donorId: '002195847219',
-        sireName: '람다',
-        sireCode: '551HO03679',
-        method: '체외수정란',
-        parity: '2산',
-        milk305: '13,400kg',
-        typeScore: '87점',
-        award: '2025 경기북부 홀스타인경진대회 우수상',
-        producer: '한빛유전공학연구소',
-        region: '경기 연천',
-        price: '35만원',
-        qty: '6스트로우',
-        status: 'active',
-        pin: '1234',
-        notes: '체외수정란 전문 연구소 생산분입니다. 3스트로우 이상 구매 시 단가 조율 가능합니다.'
-      },
-      {
-        id: 'sample-3',
-        category: 'embryo',
-        farmName: '성실목장',
-        donorId: '002174029183',
-        sireName: '치프',
-        sireCode: '007HO12587',
-        method: '체내수정란',
-        parity: '4산',
-        milk305: '15,120kg',
-        typeScore: '90점',
-        award: '2025 전국홀스타인품평회 유방부문 1위',
-        producer: '중부이식센터',
-        region: '충남 천안',
-        price: '40만원',
-        qty: '3스트로우',
-        status: 'sold',
-        pin: '1234',
-        notes: '유방 지수 최상위 공란우와 치프 교배 조합입니다.'
-      },
-      {
-        id: 'sample-4',
         category: 'donor',
-        farmName: '대관령목장',
-        donorId: '002188394051',
-        sireName: '',
-        sireCode: '',
-        method: '체내수정란',
-        parity: '2산',
-        milk305: '13,980kg',
-        typeScore: '88점',
-        award: '2026 강원축산경진대회 최우수상',
-        producer: '태백수정란연구소',
-        region: '강원 평창',
-        price: '35만원 (협의)',
-        qty: '2026년 12월 중순 예정',
+        farmName: '푸른초원목장',
+        donorId: '002155678912',
+        sireName: '람다',
+        sireCode: '551HO03379',
+        method: '성감별 체내',
+        parity: '3산',
+        milk305: '14,200kg',
+        typeScore: '89점',
+        award: '유방형질 최우수상 수상계통 · 유단백 우수',
+        producer: '중부낙농클리닉',
+        region: '충남',
+        price: '협의(채란예약)',
+        qty: '사전예약 6개',
         status: 'active',
-        pin: '1234',
-        notes: '과배란 처리 전 단계 공란우입니다. 원하시는 정액 스트로를 보내주시면 맞춤 채란 진행합니다.'
+        notes: '다음 달 발정동기화 예정, 원하시는 정액으로 맞춤 채란 가능합니다.'
       }
     ];
 
-    const SMS_STORAGE_KEY = 'breeders_link_sms_history_v1';
-    let listings = [];
-    let smsHistory = [];
-    let currentTab = 'embryo';
-    let selectedItemId = null;
+    // 제목 생성 규칙: [목장명 앞부분] + [개체번호 끝에서 5~2번째 4자리] X [정액명]([정액코드])
+    function formatListingTitle(item) {
+      const cleanFarm = String(item.farmName || '').replace(/목장$/g, '').trim();
+      const digits = String(item.donorId || '').replace(/\D/g, '');
+      const shortId = digits.length >= 5 ? digits.slice(-5, -1) : digits.slice(-4);
+      const sireName = String(item.sireName || '').trim();
+      const sireCode = String(item.sireCode || '').trim();
 
-    const isSheetConnected = () => Boolean(GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith('http'));
-
-    async function init() {
-      updateSyncBadge();
-      const savedSms = localStorage.getItem(SMS_STORAGE_KEY);
-      smsHistory = savedSms ? JSON.parse(savedSms) : [];
-      updateSmsBadge();
-      await fetchListings(false);
+      const donorPart = `${cleanFarm}${shortId}`;
+      if (sireName && sireCode) {
+        return `${donorPart} X ${sireName}(${sireCode})`;
+      } else if (sireName) {
+        return `${donorPart} X ${sireName}`;
+      }
+      return donorPart || '제목 미지정';
     }
 
-    function updateSyncBadge() {
-      const badge = document.getElementById('syncModeBadge');
-      if (isSheetConnected()) {
-        badge.textContent = '구글 시트 실시간 연동중';
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-      } else {
-        badge.textContent = '샘플 미리보기 모드';
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
-      }
+    function updateTitlePreview() {
+      const previewItem = {
+        farmName: document.getElementById('reg-farm').value,
+        donorId: document.getElementById('reg-donorId').value,
+        sireName: document.getElementById('reg-sireName').value,
+        sireCode: document.getElementById('reg-sireCode').value
+      };
+      const result = formatListingTitle(previewItem);
+      document.getElementById('title-preview').textContent = result || '목장명과 개체번호를 입력하세요';
     }
 
-    // 구글 시트 GET 조회 (미연동 시 샘플 폴백)
-    async function fetchListings(showNotify) {
-      if (!isSheetConnected()) {
-        if (listings.length === 0) listings = [...SAMPLE_LISTINGS];
-        renderListings();
-        if (showNotify) showToast('샘플 미리보기 모드입니다. 상단 GOOGLE_SCRIPT_URL을 연결해 주세요.');
-        return;
-      }
-
-      const spinner = document.getElementById('loadingSpinner');
-      const grid = document.getElementById('listingsGrid');
-      spinner.classList.remove('hidden');
-      grid.classList.add('hidden');
+    // 구글 시트에서 데이터 불러오기
+    async function loadListings(showToast = false) {
+      const summaryEl = document.getElementById('list-summary');
+      summaryEl.textContent = '구글 시트에서 최신 목록을 불러오는 중...';
 
       try {
-        const res = await fetch(GOOGLE_SCRIPT_URL);
-        const result = await res.json();
-        const rows = Array.isArray(result) ? result : (result.data || []);
-        listings = rows.map(r => ({
-          id: String(r.id || ''),
-          category: r.category || 'embryo',
-          farmName: r.farmName || r.farm || '',
-          donorId: String(r.donorId || ''),
-          sireName: r.sireName || r.sire || '',
-          sireCode: r.sireCode || r.semenCode || '',
-          method: r.method || '체내수정란',
-          parity: r.parity || '',
-          milk305: r.milk305 || '',
-          typeScore: r.typeScore || '',
-          award: r.award || '',
-          producer: r.producer || '',
-          region: r.region || '',
-          price: r.price || '',
-          qty: r.qty || '',
-          status: r.status === 'sold' ? 'sold' : 'active',
-          pin: String(r.pin || '1234'),
-          notes: r.notes || ''
-        }));
-        if (showNotify) showToast('구글 시트 최신 목록을 불러왔습니다.');
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?t=${Date.now()}`);
+        const json = await res.json();
+        const sheetRows = Array.isArray(json.data) ? json.data : (Array.isArray(json.listings) ? json.listings : []);
+        allListings = sheetRows.length > 0 ? sheetRows : SAMPLE_DATA;
+        if (showToast) alert('최신 목록으로 새로고침 되었습니다.');
       } catch (err) {
-        console.error(err);
-        showToast('시트 데이터를 불러오지 못했습니다. URL과 배포 권한을 확인하세요.');
-        if (listings.length === 0) listings = [...SAMPLE_LISTINGS];
-      } finally {
-        spinner.classList.add('hidden');
-        grid.classList.remove('hidden');
-        renderListings();
+        console.warn('시트 조회 실패, 기본 데이터 표시:', err);
+        allListings = SAMPLE_DATA;
       }
-    }
 
-    // 구글 시트 POST 공통 함수 (CORS 프리플라이트 방지를 위해 text/plain 사용)
-    async function postToSheet(payload) {
-      const res = await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return await res.json();
-    }
-
-    // 제목 자동 생성 규칙: 목장명('목장' 제거) + 개체번호 끝에서 5~2번째 4자리 + ' X ' + 종모우명(정액코드)
-    function formatListingTitle(item) {
-      const shortFarm = (item.farmName || '').trim().replace(/목장$/, '');
-      const cleanDigits = String(item.donorId || '').replace(/\D/g, '');
-      const code4 = cleanDigits.length >= 5 ? cleanDigits.slice(-5, -1) : cleanDigits.slice(-4);
-      const baseName = `${shortFarm}${code4}`;
-
-      if (item.category === 'donor' && (!item.sireName || !item.sireCode)) {
-        return `${baseName} (맞춤 채란 가능)`;
-      }
-      return `${baseName} X ${item.sireName}(${item.sireCode})`;
+      renderListings();
     }
 
     function switchTab(tab) {
@@ -601,410 +440,310 @@
       const btnDonor = document.getElementById('tab-donor');
 
       if (tab === 'embryo') {
-        btnEmbryo.className = 'px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-[#0F294A] shadow-xs';
-        btnDonor.className = 'px-4 py-2 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900';
+        btnEmbryo.className = 'flex-1 md:flex-none px-5 py-2.5 rounded-lg text-sm font-bold transition bg-slate-900 text-white shadow-sm';
+        btnDonor.className = 'flex-1 md:flex-none px-5 py-2.5 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900';
       } else {
-        btnDonor.className = 'px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-[#0F294A] shadow-xs';
-        btnEmbryo.className = 'px-4 py-2 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900';
+        btnDonor.className = 'flex-1 md:flex-none px-5 py-2.5 rounded-lg text-sm font-bold transition bg-slate-900 text-white shadow-sm';
+        btnEmbryo.className = 'flex-1 md:flex-none px-5 py-2.5 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900';
       }
-      renderListings();
-    }
-
-    function resetAllFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('methodFilter').value = 'all';
-      document.getElementById('statusFilter').value = 'all';
       renderListings();
     }
 
     function renderListings() {
-      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
-      const methodVal = document.getElementById('methodFilter').value;
-      const statusVal = document.getElementById('statusFilter').value;
+      const grid = document.getElementById('listing-grid');
+      const emptyState = document.getElementById('empty-state');
+      const statusFilter = document.getElementById('filter-status').value;
+      const regionFilter = document.getElementById('filter-region').value;
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
 
-      const filtered = listings.filter(item => {
-        if (item.category !== currentTab) return false;
-        if (methodVal !== 'all' && item.method !== methodVal) return false;
-        if (statusVal !== 'all' && item.status !== statusVal) return false;
+      const filtered = allListings.filter(item => {
+        const itemCat = item.category || item.tab || 'embryo';
+        if (itemCat !== currentTab) return false;
+        if (statusFilter === 'active' && item.status === 'sold') return false;
+        if (regionFilter && item.region !== regionFilter) return false;
 
         if (keyword) {
           const title = formatListingTitle(item).toLowerCase();
-          const searchable = `${title} ${item.donorId} ${item.sireCode} ${item.region} ${item.sireName} ${item.producer}`.toLowerCase();
-          if (!searchable.includes(keyword)) return false;
+          const award = String(item.award || item.awards || '').toLowerCase();
+          const region = String(item.region || '').toLowerCase();
+          if (!title.includes(keyword) && !award.includes(keyword) && !region.includes(keyword)) {
+            return false;
+          }
         }
         return true;
       });
 
-      document.getElementById('totalCountText').textContent = filtered.length;
-      const grid = document.getElementById('listingsGrid');
-      const empty = document.getElementById('emptyState');
+      document.getElementById('list-summary').textContent =
+        `총 ${filtered.length}건의 ${currentTab === 'embryo' ? '수정란 직거래 매물' : '공란우 채란문의'}가 있습니다.`;
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
-        empty.classList.remove('hidden');
+        emptyState.classList.remove('hidden');
         return;
       }
-      empty.classList.add('hidden');
 
+      emptyState.classList.add('hidden');
       grid.innerHTML = filtered.map(item => {
-        const title = formatListingTitle(item);
         const isSold = item.status === 'sold';
-        const awardText = item.award && item.award.trim() ? item.award : '특이사항 없음';
+        const title = formatListingTitle(item);
+        const awardText = item.award || item.awards || '-';
 
         return `
-          <article onclick="openDetailModal('${item.id}')" class="relative cursor-pointer rounded-2xl border transition overflow-hidden flex flex-col justify-between ${isSold ? 'bg-slate-100/90 border-slate-300 grayscale opacity-85' : 'bg-white border-slate-200 hover:border-emerald-500 hover:shadow-md'}">
+          <div onclick="openDetailModal('${item.id}')"
+               class="relative bg-white rounded-2xl border ${isSold ? 'border-slate-300 grayscale opacity-75' : 'border-slate-200 hover:border-emerald-500 hover:shadow-md'} p-5 transition cursor-pointer flex flex-col justify-between">
+            
             ${isSold ? `
-              <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-slate-900/10">
-                <div class="-rotate-12 px-6 py-2 rounded-xl border-4 border-rose-600 bg-white/95 text-rose-600 font-black text-2xl tracking-widest shadow-lg">
+              <div class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+                <div class="sold-stamp px-6 py-2 rounded-xl font-black text-2xl tracking-widest">
                   판매완료
                 </div>
               </div>
             ` : ''}
 
-            <div class="p-5 space-y-3.5">
-              <!-- 채란방식 & 산차 뱃지 -->
-              <div class="flex items-center justify-between gap-2">
+            <div>
+              <!-- 상단 배지 -->
+              <div class="flex items-center justify-between gap-2 mb-2.5">
                 <div class="flex items-center gap-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${item.method === '체내수정란' ? 'bg-[#0F294A] text-white' : 'bg-emerald-700 text-white'}">${item.method}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700">${item.parity}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${currentTab === 'embryo' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-blue-50 text-blue-700 border border-blue-200'}">
+                    ${item.method || '체내수정란'}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600">
+                    ${item.region || '전국'} · ${item.parity || '산차미상'}
+                  </span>
                 </div>
-                <span class="text-xs font-semibold text-slate-500">${item.region}</span>
               </div>
 
-              <!-- 제목 및 개체번호 -->
-              <div>
-                <h3 class="text-lg font-extrabold text-slate-900 leading-snug break-keep">${title}</h3>
-                <p class="text-xs text-slate-500 mt-1">
-                  공란우 개체번호 <span class="font-mono font-semibold text-slate-700">${item.donorId}</span>
-                </p>
-              </div>
+              <!-- 제목 -->
+              <h3 class="text-base font-extrabold text-slate-900 leading-snug mb-3">
+                ${title}
+              </h3>
 
               <!-- 305일 유량 & 체형점수 -->
-              <div class="grid grid-cols-2 gap-2.5">
-                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-[11px] text-slate-400 font-medium">305일 유량</div>
-                  <div class="text-sm sm:text-base font-extrabold text-[#0F294A] mt-0.5">${item.milk305}</div>
+              <div class="grid grid-cols-2 gap-2 mb-2.5 text-xs">
+                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+                  <span class="text-[11px] text-slate-400 block">305일 유량</span>
+                  <span class="font-extrabold text-slate-800">${item.milk305 || '-'}</span>
                 </div>
-                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-[11px] text-slate-400 font-medium">체형점수</div>
-                  <div class="text-sm sm:text-base font-extrabold text-emerald-700 mt-0.5">${item.typeScore}</div>
+                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+                  <span class="text-[11px] text-slate-400 block">체형점수</span>
+                  <span class="font-extrabold text-slate-800">${item.typeScore || '-'}</span>
                 </div>
               </div>
 
               <!-- 수상이력 및 혈통특징 -->
-              <div class="px-3 py-2 rounded-xl bg-amber-50/70 border border-amber-200/70">
-                <div class="text-[10px] font-bold text-amber-800">🏆 수상이력 및 혈통특징</div>
-                <div class="text-xs font-semibold text-slate-700 truncate mt-0.5">${awardText}</div>
+              <div class="bg-amber-50/70 rounded-xl p-2.5 border border-amber-200/70 mb-4">
+                <span class="text-[10px] font-bold text-amber-700 block mb-0.5">수상이력 및 혈통특징</span>
+                <p class="text-xs font-bold text-slate-800 line-clamp-1">${awardText}</p>
               </div>
             </div>
 
-            <!-- 하단 단가 / 수량 / 작고 흐린 생산업체명 -->
-            <div class="px-5 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-end justify-between gap-2">
+            <!-- 하단 가격/수량 및 생산업체명(작게 표기) -->
+            <div class="pt-3 border-t border-slate-100 flex items-end justify-between gap-2">
               <div>
-                <div class="text-base font-extrabold ${isSold ? 'line-through text-slate-400' : 'text-emerald-700'}">
-                  ${item.price}
-                </div>
-                <div class="text-xs text-slate-500 mt-0.5">${item.qty}</div>
+                <span class="text-sm font-black ${isSold ? 'line-through text-slate-400' : 'text-emerald-700'}">${item.price || '가격문의'}</span>
+                <span class="text-xs text-slate-500 ml-1">(${item.qty || '수량문의'})</span>
               </div>
-              <span class="text-[11px] text-slate-400 shrink-0">${item.producer}</span>
+              <span class="text-[11px] text-slate-400 truncate max-w-[120px]">
+                ${item.producer || ''}
+              </span>
             </div>
-          </article>
+          </div>
         `;
       }).join('');
     }
 
-    // 상세 모달 열기
     function openDetailModal(id) {
-      const item = listings.find(x => x.id === id);
+      const item = allListings.find(x => String(x.id) === String(id));
       if (!item) return;
-      selectedItemId = id;
+      selectedListing = item;
 
-      const title = formatListingTitle(item);
       const isSold = item.status === 'sold';
+      const cat = item.category || item.tab || 'embryo';
 
-      document.getElementById('modalCategoryBadge').textContent = item.category === 'embryo' ? '수정란 직거래' : '공란우 채란문의';
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalMainHeading').textContent = title;
-      document.getElementById('modalProducerSmall').textContent = item.producer ? `생산: ${item.producer}` : '';
-      document.getElementById('modalDonorId').textContent = item.donorId;
-      document.getElementById('modalParity').textContent = item.parity;
-      document.getElementById('modalSireName').textContent = item.sireName || '맞춤 채란 협의';
-      document.getElementById('modalSireCode').textContent = item.sireCode || '-';
-      document.getElementById('modalMilk305').textContent = item.milk305;
-      document.getElementById('modalTypeScore').textContent = item.typeScore;
-      document.getElementById('modalAward').textContent = item.award && item.award.trim() ? item.award : '특이사항 없음';
-      document.getElementById('modalRegion').textContent = item.region;
-      document.getElementById('modalQty').textContent = item.qty;
-      document.getElementById('modalPrice').textContent = item.price;
-      document.getElementById('modalNotesBox').textContent = item.notes || '등록된 추가 안내 메모가 없습니다.';
+      document.getElementById('modal-badge').textContent = cat === 'embryo' ? '수정란 직거래' : '공란우 채란문의';
+      document.getElementById('modal-region').textContent = `${item.region || ''} · ${item.parity || ''}`;
+      document.getElementById('modal-title').textContent = formatListingTitle(item);
+      document.getElementById('modal-producer').textContent = item.producer ? `생산업체: ${item.producer}` : '';
+      document.getElementById('modal-method-parity').textContent = `${item.method || '-'} / ${item.parity || '-'}`;
+      document.getElementById('modal-price-qty').textContent = `${item.price || '-'} (${item.qty || '-'})`;
+      document.getElementById('modal-milk').textContent = item.milk305 || '-';
+      document.getElementById('modal-type').textContent = item.typeScore || '-';
+      document.getElementById('modal-award').textContent = item.award || item.awards || '-';
+      document.getElementById('modal-notes').textContent = item.notes || '추가 메모가 없습니다.';
+      document.getElementById('manage-pin').value = '';
 
-      document.getElementById('modalBadges').innerHTML = `
-        <span class="px-2 py-0.5 rounded text-xs font-bold bg-[#0F294A] text-white">${item.method}</span>
-        ${isSold ? `<span class="px-2 py-0.5 rounded text-xs font-extrabold bg-rose-600 text-white">판매완료</span>` : `<span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">판매중</span>`}
-      `;
-
-      document.getElementById('statusPasswordInput').value = '';
-      const toggleBtn = document.getElementById('toggleStatusBtn');
-      const smsSubmitBtn = document.getElementById('smsSubmitBtn');
+      const soldBanner = document.getElementById('modal-sold-banner');
+      const inquirySection = document.getElementById('inquiry-section');
+      const toggleBtn = document.getElementById('toggle-sold-btn');
 
       if (isSold) {
+        soldBanner.classList.remove('hidden');
+        inquirySection.classList.add('opacity-40', 'pointer-events-none');
         toggleBtn.textContent = '판매중으로 복구';
-        toggleBtn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shrink-0';
-        smsSubmitBtn.disabled = true;
-        smsSubmitBtn.textContent = '판매완료된 매물입니다';
-        smsSubmitBtn.className = 'w-full py-2.5 rounded-xl bg-slate-300 text-slate-500 text-sm font-bold cursor-not-allowed';
+        toggleBtn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition';
       } else {
+        soldBanner.classList.add('hidden');
+        inquirySection.classList.remove('opacity-40', 'pointer-events-none');
         toggleBtn.textContent = '판매완료 처리';
-        toggleBtn.className = 'px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shrink-0';
-        smsSubmitBtn.disabled = false;
-        smsSubmitBtn.textContent = '안심 문자 보내기';
-        smsSubmitBtn.className = 'w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition';
+        toggleBtn.className = 'px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition';
       }
 
-      document.getElementById('smsForm').reset();
-      document.getElementById('smsReceiptBox').classList.add('hidden');
-      document.getElementById('detailModal').classList.remove('hidden');
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function closeDetailModal() {
-      document.getElementById('detailModal').classList.add('hidden');
-      selectedItemId = null;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
-    // 판매완료 <-> 판매중 토글 (구글 시트 연동 시 시트 측 PIN 검증 후 목록 재조회)
-    async function toggleItemStatus() {
-      const item = listings.find(x => x.id === selectedItemId);
-      if (!item) return;
+    function openCreateModal() {
+      document.getElementById('reg-category').value = currentTab;
+      updateTitlePreview();
+      const modal = document.getElementById('create-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
-      const pin = document.getElementById('statusPasswordInput').value.trim();
-      if (!/^\d{4}$/.test(pin)) {
-        showToast('4자리 숫자 비밀번호를 입력해 주세요.');
+    function closeCreateModal() {
+      const modal = document.getElementById('create-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 구글 시트로 POST 전송 (CORS 오류 방지용 mode: 'no-cors' 적용)
+    async function postToGoogleSheet(payload) {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    // 신규 매물 등록 제출
+    async function submitListing(e) {
+      e.preventDefault();
+      const btn = document.getElementById('reg-submit-btn');
+      btn.disabled = true;
+      btn.textContent = '구글 시트에 저장 중...';
+
+      const data = {
+        category: document.getElementById('reg-category').value,
+        farmName: document.getElementById('reg-farm').value.trim(),
+        donorId: document.getElementById('reg-donorId').value.trim(),
+        sireName: document.getElementById('reg-sireName').value.trim(),
+        sireCode: document.getElementById('reg-sireCode').value.trim(),
+        method: document.getElementById('reg-method').value,
+        parity: document.getElementById('reg-parity').value.trim() || '-',
+        region: document.getElementById('reg-region').value,
+        milk305: document.getElementById('reg-milk').value.trim(),
+        typeScore: document.getElementById('reg-type').value.trim(),
+        award: document.getElementById('reg-award').value.trim(),
+        price: document.getElementById('reg-price').value.trim(),
+        qty: document.getElementById('reg-qty').value.trim(),
+        producer: document.getElementById('reg-producer').value.trim(),
+        notes: document.getElementById('reg-notes').value.trim(),
+        sellerPhone: document.getElementById('reg-phone').value.trim(),
+        pin: document.getElementById('reg-pin').value.trim()
+      };
+
+      try {
+        await postToGoogleSheet({ action: 'create', data });
+        alert('정상적으로 등록되었습니다! 잠시 후 목록에 반영됩니다.');
+        e.target.reset();
+        closeCreateModal();
+        switchTab(data.category);
+        setTimeout(() => loadListings(false), 1200);
+      } catch (err) {
+        alert('전송 중 네트워크 오류가 발생했습니다: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '구글 시트에 매물 등록하기';
+      }
+    }
+
+    // 판매완료 / 판매중 상태 전환
+    async function toggleSoldStatus() {
+      if (!selectedListing) return;
+      const pin = document.getElementById('manage-pin').value.trim();
+      if (pin.length !== 4) {
+        alert('등록 시 설정한 4자리 비밀번호를 입력해 주세요.');
         return;
       }
 
-      const btn = document.getElementById('toggleStatusBtn');
-      const prevText = btn.textContent;
+      // 샘플 데이터 테스트용 처리
+      if (String(selectedListing.id).startsWith('sample-')) {
+        if (pin !== '1234') {
+          alert('샘플 매물의 테스트 비밀번호는 1234 입니다.');
+          return;
+        }
+        selectedListing.status = selectedListing.status === 'sold' ? 'active' : 'sold';
+        alert(selectedListing.status === 'sold' ? '판매완료 처리되었습니다.' : '판매중 상태로 복구되었습니다.');
+        closeDetailModal();
+        renderListings();
+        return;
+      }
+
+      const btn = document.getElementById('toggle-sold-btn');
       btn.disabled = true;
       btn.textContent = '처리중...';
 
       try {
-        if (isSheetConnected()) {
-          const res = await postToSheet({ action: 'toggleStatus', id: item.id, pin });
-          if (res.status !== 'success') {
-            showToast(res.message || '비밀번호가 일치하지 않습니다.');
-            return;
-          }
-          await fetchListings(false);
-          closeDetailModal();
-          showToast('구글 시트에 판매 상태가 반영되었습니다.');
-        } else {
-          if (pin !== item.pin) {
-            showToast('비밀번호 4자리가 일치하지 않습니다. (샘플: 1234)');
-            return;
-          }
-          item.status = item.status === 'sold' ? 'active' : 'sold';
-          renderListings();
-          openDetailModal(item.id);
-          showToast(item.status === 'sold' ? '판매완료 상태로 변경되었습니다.' : '판매중 상태로 복구되었습니다.');
-        }
+        await postToGoogleSheet({
+          action: 'toggleStatus',
+          id: selectedListing.id,
+          pin: pin
+        });
+        alert('상태 변경 요청이 완료되었습니다. (비밀번호가 일치하면 즉시 반영됩니다)');
+        closeDetailModal();
+        setTimeout(() => loadListings(false), 1200);
       } catch (err) {
-        console.error(err);
-        showToast('상태 변경 중 오류가 발생했습니다.');
+        alert('처리 중 오류가 발생했습니다.');
       } finally {
         btn.disabled = false;
-        btn.textContent = prevText;
       }
     }
 
-    // 안심 문자 발송 (구글 시트 Inquiries 탭 기록 + 로컬 내역 표시)
-    async function sendSafeSms(e) {
+    // 안심 문의 접수
+    async function submitInquiry(e) {
       e.preventDefault();
-      const item = listings.find(x => x.id === selectedItemId);
-      if (!item || item.status === 'sold') return;
+      if (!selectedListing) return;
 
-      const buyerName = document.getElementById('smsSenderName').value.trim();
-      const buyerRegion = document.getElementById('smsBuyerRegion').value.trim();
-      const buyerPhone = document.getElementById('smsReplyPhone').value.trim();
-      const requestQty = document.getElementById('smsRequestDetail').value.trim();
-      const message = document.getElementById('smsMessage').value.trim();
-      const listingTitle = formatListingTitle(item);
+      const btn = document.getElementById('inq-submit-btn');
+      btn.disabled = true;
+      btn.textContent = '문의 접수 중...';
 
-      const submitBtn = document.getElementById('smsSubmitBtn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = '발송 처리중...';
-
-      try {
-        if (isSheetConnected()) {
-          const res = await postToSheet({
-            action: 'inquiry',
-            listingId: item.id,
-            listingTitle,
-            buyerName,
-            buyerRegion,
-            buyerPhone,
-            requestQty,
-            message
-          });
-          if (res.status !== 'success') {
-            throw new Error(res.message || '문의 전송 실패');
-          }
-        }
-
-        const now = new Date().toLocaleString('ko-KR', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-        smsHistory.unshift({ listingTitle, buyerName, buyerRegion, buyerPhone, requestQty, message, sentAt: now });
-        localStorage.setItem(SMS_STORAGE_KEY, JSON.stringify(smsHistory));
-        updateSmsBadge();
-
-        document.getElementById('smsReceiptText').innerHTML = `
-          <strong>[매물]</strong> ${listingTitle}<br/>
-          <strong>[보낸분]</strong> ${buyerName} (${buyerRegion} · ${buyerPhone})<br/>
-          ${requestQty ? `<strong>[요청]</strong> ${requestQty}<br/>` : ''}
-          <strong>[내용]</strong> ${message}
-        `;
-        document.getElementById('smsReceiptBox').classList.remove('hidden');
-        document.getElementById('smsForm').reset();
-        showToast('판매 농가에 안심 문자가 접수되었습니다.');
-      } catch (err) {
-        console.error(err);
-        showToast('안심 문자 접수 중 오류가 발생했습니다.');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = '안심 문자 보내기';
-      }
-    }
-
-    function updateSmsBadge() {
-      document.getElementById('smsCountBadge').textContent = smsHistory.length;
-    }
-
-    // 매물 / 공란우 등록 모달
-    function openRegisterModal() {
-      document.getElementById('registerForm').reset();
-      toggleRegCategoryFields();
-      document.getElementById('registerModal').classList.remove('hidden');
-    }
-
-    function closeRegisterModal() {
-      document.getElementById('registerModal').classList.add('hidden');
-    }
-
-    function toggleRegCategoryFields() {
-      const cat = document.querySelector('input[name="regCategory"]:checked').value;
-      const sireInput = document.getElementById('regSire');
-      const codeInput = document.getElementById('regSemenCode');
-
-      if (cat === 'embryo') {
-        document.getElementById('regSireLabel').textContent = '교배 종모우명 *';
-        document.getElementById('regCodeLabel').textContent = '정액코드 *';
-        document.getElementById('regQtyLabel').textContent = '수량 (스트로우) *';
-        sireInput.required = true;
-        codeInput.required = true;
-        sireInput.placeholder = '예: 캡틴';
-        codeInput.placeholder = '예: 029HO19655';
-        document.getElementById('regQty').placeholder = '예: 4스트로우';
-      } else {
-        document.getElementById('regSireLabel').textContent = '희망 종모우명 (선택)';
-        document.getElementById('regCodeLabel').textContent = '희망 정액코드 (선택)';
-        document.getElementById('regQtyLabel').textContent = '채란 예정 시기 *';
-        sireInput.required = false;
-        codeInput.required = false;
-        sireInput.placeholder = '비워두면 맞춤 채란 가능으로 표시';
-        codeInput.placeholder = '예: 029HO19655 (선택)';
-        document.getElementById('regQty').placeholder = '예: 2026년 12월 중순 예정';
-      }
-    }
-
-    async function handleRegister(e) {
-      e.preventDefault();
-      const cat = document.querySelector('input[name="regCategory"]:checked').value;
-      const submitBtn = document.getElementById('regSubmitBtn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = '등록중...';
-
-      const newData = {
-        category: cat,
-        farmName: document.getElementById('regFarm').value.trim(),
-        donorId: document.getElementById('regDonorId').value.trim(),
-        sireName: document.getElementById('regSire').value.trim(),
-        sireCode: document.getElementById('regSemenCode').value.trim(),
-        method: document.getElementById('regMethod').value,
-        parity: document.getElementById('regParity').value.trim(),
-        milk305: document.getElementById('regMilk305').value.trim(),
-        typeScore: document.getElementById('regTypeScore').value.trim(),
-        award: document.getElementById('regAward').value.trim(),
-        producer: document.getElementById('regProducer').value.trim(),
-        region: document.getElementById('regRegion').value.trim(),
-        price: document.getElementById('regPrice').value.trim(),
-        qty: document.getElementById('regQty').value.trim(),
-        sellerPhone: document.getElementById('regPhone').value.trim(),
-        pin: document.getElementById('regPassword').value.trim(),
-        notes: document.getElementById('regNotes').value.trim()
+      const payload = {
+        action: 'inquiry',
+        listingId: selectedListing.id,
+        listingTitle: formatListingTitle(selectedListing),
+        buyerName: document.getElementById('inq-name').value.trim(),
+        buyerRegion: document.getElementById('inq-region').value.trim(),
+        buyerPhone: document.getElementById('inq-phone').value.trim(),
+        requestQty: document.getElementById('inq-qty').value.trim(),
+        message: document.getElementById('inq-msg').value.trim()
       };
 
       try {
-        if (isSheetConnected()) {
-          const res = await postToSheet({ action: 'create', data: newData });
-          if (res.status !== 'success') {
-            throw new Error(res.message || '등록 실패');
-          }
-          closeRegisterModal();
-          currentTab = cat;
-          switchTab(cat);
-          await fetchListings(false);
-          showToast('구글 시트에 매물이 등록되었습니다.');
-        } else {
-          listings.unshift({
-            ...newData,
-            id: 'sample-' + Date.now(),
-            status: 'active'
-          });
-          closeRegisterModal();
-          switchTab(cat);
-          showToast('미리보기 목록에 등록되었습니다. (구글 시트 URL 연결 시 전체 공유)');
-        }
+        await postToGoogleSheet(payload);
+        alert('안심 문의가 정상 접수되었습니다. 구글 시트(Inquiries 탭)에도 기록되었습니다.');
+        e.target.reset();
+        closeDetailModal();
       } catch (err) {
-        console.error(err);
-        showToast('매물 등록 중 오류가 발생했습니다.');
+        alert('문의 접수 중 오류가 발생했습니다.');
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = '등록 완료';
+        btn.disabled = false;
+        btn.textContent = '판매자에게 안심 문의 보내기';
       }
     }
 
-    // 보낸 문자 내역 모달
-    function openSmsHistoryModal() {
-      const container = document.getElementById('smsHistoryList');
-      if (smsHistory.length === 0) {
-        container.innerHTML = '<p class="text-center text-slate-400 py-8 text-xs">아직 발송한 안심 문자가 없습니다.</p>';
-      } else {
-        container.innerHTML = smsHistory.map(s => `
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
-            <div class="flex justify-between items-center">
-              <strong class="text-[#0F294A]">${s.listingTitle}</strong>
-              <span class="text-[11px] text-slate-400">${s.sentAt}</span>
-            </div>
-            <div class="text-slate-600">보낸분: ${s.buyerName} (${s.buyerRegion} · ${s.buyerPhone})</div>
-            ${s.requestQty ? `<div class="text-emerald-700 font-semibold">요청사항: ${s.requestQty}</div>` : ''}
-            <p class="text-slate-700 pt-1 border-t border-slate-200/70">${s.message}</p>
-          </div>
-        `).join('');
-      }
-      document.getElementById('smsHistoryModal').classList.remove('hidden');
-    }
-
-    function closeSmsHistoryModal() {
-      document.getElementById('smsHistoryModal').classList.add('hidden');
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
-    }
-
-    window.addEventListener('DOMContentLoaded', init);
+    // 페이지 시작 시 구글 시트 데이터 로드
+    window.addEventListener('DOMContentLoaded', () => {
+      loadListings(false);
+    });
   </script>
 </body>
 </html>
